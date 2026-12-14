@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CoordiEvent 2.0 - Interview Preparation Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+    /* Global PDF & Print Settings */
+    @page {
+      size: A4;
+      margin: 20mm;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background-color: #ffffff;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Page Breaks for PDF Printing */
+    .page-break {
+      page-break-before: always;
+    }
+
+    /* Cover Page */
+    .cover-page {
+      height: 90vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 60px;
+      box-sizing: border-box;
+      border-radius: 12px;
+      margin-bottom: 40px;
+      page-break-after: always;
+    }
+
+    .cover-badge {
+      background-color: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+
+    .cover-title {
+      font-size: 42px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 16px 0;
+      letter-spacing: -0.03em;
+    }
+
+    .cover-title span {
+      background: linear-gradient(to right, #38bdf8, #818cf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      font-weight: 400;
+      color: #94a3b8;
+      max-width: 600px;
+      margin: 0 0 48px 0;
+      line-height: 1.5;
+    }
+
+    .cover-meta {
+      width: 100%;
+      margin-top: auto;
+      border-top: 1px solid #334155;
+      padding-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .meta-item {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .meta-item strong {
+      color: #cbd5e1;
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    /* Table of Contents */
+    .toc-section {
+      padding: 20px 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .toc-name {
+      color: #0f172a;
+    }
+
+    .toc-dots {
+      flex-grow: 1;
+      border-bottom: 1px dotted #cbd5e1;
+      margin: 0 10px;
+    }
+
+    .toc-page {
+      color: #64748b;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Headers */
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+      margin-top: 40px;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-top: 28px;
+      margin-bottom: 16px;
+    }
+
+    /* Q&A Block Layout */
+    .qa-card {
+      margin-bottom: 28px;
+      background-color: #f8fafc;
+      border-left: 4px solid #2563eb;
+      border-radius: 0 8px 8px 0;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      page-break-inside: avoid;
+    }
+
+    .question {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .question-prefix {
+      color: #2563eb;
+      margin-right: 8px;
+      font-weight: 800;
+    }
+
+    .answer {
+      color: #334155;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .answer p {
+      margin: 0 0 12px 0;
+    }
+
+    .answer p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Highlighted Terms */
+    .highlight {
+      background-color: #eff6ff;
+      color: #1e40af;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+
+    /* Code Blocks */
+    pre {
+      background-color: #0f172a;
+      color: #f8fafc;
+      padding: 16px;
+      border-radius: 8px;
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      margin: 16px 0;
+      line-height: 1.5;
+      border: 1px solid #1e293b;
+    }
+
+    code {
+      font-family: 'Fira Code', 'Courier New', Courier, monospace;
+      background-color: #f1f5f9;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    pre code {
+      background-color: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: 12px;
+    }
+
+    /* Interview Tip Box */
+    .tip-box {
+      background-color: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #10b981;
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+
+    .tip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+
+    .tip-content {
+      font-size: 12.5px;
+      color: #047857;
+      font-style: italic;
+    }
+
+    /* General bullet lists */
+    ul {
+      margin: 8px 0 12px 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- COVER PAGE -->
+    <div class="cover-page">
+      <div class="cover-badge">TECHNICAL INTERVIEW PREPARATION</div>
+      <h1 class="cover-title">CoordiEvent 2.0<br><span>System Architecture & Integration Guide</span></h1>
+      <p class="cover-subtitle">
+        A comprehensive guide of high-probability interview questions, pseudocodes, 
+        and architectural trade-offs prepared for technical review panel evaluations.
+      </p>
+      <div class="cover-meta">
+        <div class="meta-item">
+          <strong>PROJECT ARCHITECTURE</strong>
+          PERN Stack (PostgreSQL, Express, React, Node.js)
+        </div>
+        <div class="meta-item">
+          <strong>TARGET ROLES</strong>
+          Full-Stack Engineer / Software Engineer II
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc-section">
+      <h1>Table of Contents</h1>
+      <ul class="toc-list">
+        <li class="toc-item"><span class="toc-name">1. Architecture Transition & Migration Logic</span><span class="toc-dots"></span><span class="toc-page">Section 1</span></li>
+        <li class="toc-item"><span class="toc-name">2. Frontend Architecture (React & Vite)</span><span class="toc-dots"></span><span class="toc-page">Section 2</span></li>
+        <li class="toc-item"><span class="toc-name">3. Backend Routing & RBAC Security (Express)</span><span class="toc-dots"></span><span class="toc-page">Section 3</span></li>
+        <li class="toc-item"><span class="toc-name">4. Database Schema & Object-Relational Mapping (Sequelize)</span><span class="toc-dots"></span><span class="toc-page">Section 4</span></li>
+        <li class="toc-item"><span class="toc-name">5. Core Algorithmic Logic & Pseudo-Codes</span><span class="toc-dots"></span><span class="toc-page">Section 5</span></li>
+        <li class="toc-item"><span class="toc-name">6. System Optimizations & Security Practices</span><span class="toc-dots"></span><span class="toc-page">Section 6</span></li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 1 -->
+    <h1>1. Architecture Transition & Migration Logic</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Why did you migrate CoordiEvent from a Java Spring Boot backend to Node.js/Express (PERN Stack)?
+      </div>
+      <div class="answer">
+        <p>The migration was motivated by <strong>resource efficiency, developer velocity, and unified language stacks</strong>. While Spring Boot is exceptionally robust for enterprise-grade, multi-threaded operations, it incurs higher memory overhead and slower boot times. Node.js operates on an asynchronous, single-threaded, non-blocking event loop, which makes it ideal for handling heavy I/O event-driven workflows like appointment bookings.</p>
+        <p>Additionally, migrating to a PERN stack unified the codebase in <strong>JavaScript/TypeScript</strong>. This eliminated context switching between frontend (React) and backend (Java), allowed shared verification models, and simplified the CI/CD pipeline, lowering overall cloud operational costs.</p>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Frame this choice around trade-offs. Acknowledge that Java Spring Boot is excellent for heavy CPU computational tasks, but assert that CoordiEvent is highly <strong>I/O-bound</strong> (database queries, network requests), making Node's event loop the more performant and lightweight fit.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        What are the trade-offs of migrating from a compiled language (Java) to an interpreted one (Node.js/JavaScript)?
+      </div>
+      <div class="answer">
+        <p>Migrating between these paradigms highlights two major trade-offs:</p>
+        <ul>
+          <li><strong>Type Safety vs. Velocity</strong>: Java provides compile-time type checking. Errors are caught prior to runtime. In JS, type checking is absent, increasing the risk of runtime errors. We mitigated this by writing strict API request schema validation on the Express boundary.</li>
+          <li><strong>Concurrency Model</strong>: Spring Boot creates a new operating system thread per request (Thread-Per-Request model). This scales well on multi-core systems for CPU-intensive tasks but consumes substantial memory. Node.js uses a single thread executing an Event Loop, which handles thousands of concurrent socket connections with minimal RAM, though heavy blocking CPU calculations can degrade responsiveness.</li>
+        </ul>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Be honest about the lack of compile-time checking in JS. Mention how you implemented structured error handling and input sanitization to ensure the reliability of the application's runtime.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        How did you ensure database compatibility during the migration without losing data or breaking existing structures?
+      </div>
+      <div class="answer">
+        <p>The legacy PostgreSQL database used a table layout built with JPA/Hibernate. To integrate Sequelize ORM seamlessly, we performed the following actions:</p>
+        <ul>
+          <li>Mapped JavaScript camelCase fields explicitly to database snake_case columns using Sequelize's <code>field</code> property (e.g., <code>passwordHash</code> maps to <code>password_hash</code>).</li>
+          <li>Defined custom model associations that matched the JPA foreign keys (e.g., <code>provider_id</code>, <code>category_id</code>, <code>booking_id</code>).</li>
+          <li>Turned off Sequelize's default timestamp alterations (<code>updatedAt: false</code>) since the legacy schema only maintained a <code>created_at</code> column.</li>
+        </ul>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Emphasize that the database schema was treated as a "Single Source of Truth." Explain that Sequelize was configured to match the existing schema, rather than forcing the schema to adjust to the ORM, preventing any downtime or data migration errors.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 2 -->
+    <h1>2. Frontend Architecture (React & Vite)</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Why did you choose Vite as the React bundler instead of Create React App (Webpack)?
+      </div>
+      <div class="answer">
+        <p><strong>Vite</strong> provides a vastly superior developer experience compared to Webpack-based Create React App (CRA) by leveraging modern browser capabilities:</p>
+        <ul>
+          <li><strong>Development Build Speed</strong>: Webpack compiles the entire application before starting the dev server. Vite uses native ES Modules (ESM) to serve source files directly, letting the browser handle file parsing. It pre-bundles dependencies with <code>esbuild</code> (written in Go), loading code near-instantaneously.</li>
+          <li><strong>Hot Module Replacement (HMR)</strong>: Vite's HMR speed remains constant regardless of the total size of the application, as it only reloads the specific module that was edited, rather than rebuilding the entire bundle tree.</li>
+        </ul>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Focus on development efficiency and productivity. Mention how Vite's modular build step leads to faster deployment pipelines and local iteration speeds.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Why did you use React's Context API for state management instead of Redux?
+      </div>
+      <div class="answer">
+        <p>We chose the <strong>Context API</strong> because our primary global state is <strong>Authentication</strong> (user details, tokens, and verification status), which changes infrequently. Redux introduces significant boilerplate (actions, reducers, store setups) and is designed for highly dynamic, high-frequency state updates.</p>
+        <p>The Context API (implemented in <code>AuthContext.jsx</code>) provides a clean, native way to distribute auth state to the Navbar and Dashboard components without unnecessary complexity or bundle size overhead. For caching API-driven data, we relied on local component state, keeping the app architecture lean and readable.</p>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Demonstrate architectural pragmaticism. Explain that choosing Context over Redux shows you select tools based on concrete project requirements, avoiding over-engineering for simple global state needs.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Explain how the Vite development server proxy works. Why is it used?
+      </div>
+      <div class="answer">
+        <p>During local development, the React frontend runs on <code>http://localhost:5173</code> while the Express backend runs on <code>http://localhost:5000</code>. Directly calling the API would trigger <strong>CORS (Cross-Origin Resource Sharing)</strong> blocking in the browser.</p>
+        <p>By defining a proxy in <code>vite.config.js</code>, Vite intercepts client-side requests matching a prefix (e.g., <code>/api</code>) and forwards them to the backend server. The browser sees the requests originating from the same port (5173), avoiding CORS issues and mirroring a production setup where frontend and backend are served from the same domain.</p>
+        <pre><code class="language-javascript">// vite.config.js
+export default defineConfig({
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost:5000',
+        changeOrigin: true,
+      },
+    },
+  },
+});</code></pre>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 3 -->
+    <h1>3. Backend Routing & Security (Express)</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Explain how the JWT auth middleware (protect) works step-by-step.
+      </div>
+      <div class="answer">
+        <p>The <code>protect</code> middleware is interceptor logic that runs prior to reaching protected route handlers:</p>
+        <ol>
+          <li>Checks if the incoming request contains an <code>Authorization</code> header starting with the string <code>"Bearer"</code>.</li>
+          <li>Extracts the JWT token string by splitting the header value: <code>header.split(' ')[1]</code>.</li>
+          <li>Verifies the token signature using the secret key (<code>process.env.JWT_SECRET</code>) via <code>jwt.verify()</code>.</li>
+          <li>If valid, it extracts the payload (user <code>id</code>, <code>username</code>, and <code>role</code>) and attaches it to the <code>req.user</code> object, then calls <code>next()</code> to continue.</li>
+          <li>If signature validation fails or the token is missing, it returns a <code>401 Unauthorized</code> response.</li>
+        </ol>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Walk the interviewer through the security aspects. Explain how attaching user details to <code>req.user</code> allows subsequent controllers to operate safely with the caller's identity.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        What is Role-Based Access Control (RBAC) and how is it implemented?
+      </div>
+      <div class="answer">
+        <p><strong>RBAC</strong> restricts access to system resources based on a user's assigned role. In CoordiEvent 2.0, we have three roles: <code>CUSTOMER</code>, <code>PROVIDER</code>, and <code>ADMIN</code>.</p>
+        <p>This is implemented in Express using a curried closure middleware called <code>restrictTo(...roles)</code>. It runs after <code>protect</code>, inspecting the <code>req.user.role</code> property against authorized roles. If the role matches, execution proceeds; otherwise, a <code>403 Forbidden</code> response is returned.</p>
+        <pre><code class="language-javascript">// authMiddleware.js
+const restrictTo = (...roles) => {
+  return (req, res, next) => {
+    if (!req.user || !roles.includes(req.user.role)) {
+      return res.status(403).json({ 
+        message: 'You do not have permission to perform this action' 
+      });
+    }
+    next();
+  };
+};</code></pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Why are passwords hashed with salt using bcrypt? Why not store them encrypted or in plain text?
+      </div>
+      <div class="answer">
+        <p>Storing passwords in plain text is a critical security vulnerability. Reversible encryption (e.g., AES) is also vulnerable because if a hacker extracts the secret decryption key, they can compromise all passwords.</p>
+        <p><strong>Bcrypt</strong> uses a one-way cryptographic hash function. Once hashed, the password cannot be decrypted. To prevent <strong>Rainbow Table attacks</strong> (pre-computed hash lists), bcrypt introduces a random string called a <strong>salt</strong> to the password prior to hashing. Even if two users share the same password, they will have unique hashes. bcrypt also features an adjustable <em>cost factor</em> to slow down brute-force attacks.</p>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 4 -->
+    <h1>4. Database Schema & ORM (Sequelize)</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Why choose Sequelize ORM over raw SQL queries?
+      </div>
+      <div class="answer">
+        <p>Sequelize ORM offers several structural benefits for this project:</p>
+        <ul>
+          <li><strong>SQL Injection Prevention</strong>: It automatically parameterizes queries (using prepared statements), protecting the database from injection vulnerabilities in searches and logins.</li>
+          <li><strong>Developer Velocity</strong>: It eliminates boilerplate CRUD queries by offering clean JS methods like <code>User.create()</code> and <code>Service.findAll()</code>.</li>
+          <li><strong>Relations & Joins</strong>: It simplifies complex relations (e.g., retrieving a Service with its Category and Provider data) into a single, clean options object rather than complex raw SQL joins.</li>
+        </ul>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Acknowledge that raw SQL is sometimes faster for complex analytical reporting queries, but highlight how Sequelize's protection, transaction support, and rapid development capabilities make it the superior choice for standard application workflows.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Explain how associations are defined in Sequelize and how they match Hibernate relationships.
+      </div>
+      <div class="answer">
+        <p>In our legacy Spring Boot models, relations were defined using annotations like <code>@ManyToOne</code> and <code>@OneToMany</code>. In Sequelize, we recreate these using pairs of association methods in <code>models/index.js</code>:</p>
+        <pre><code class="language-javascript">// User <-> Service (One-To-Many)
+User.hasMany(Service, { foreignKey: 'provider_id', as: 'services' });
+Service.belongsTo(User, { foreignKey: 'provider_id', as: 'provider' });
+
+// Booking <-> Review (One-To-One)
+Booking.hasOne(Review, { foreignKey: 'booking_id', as: 'review' });
+Review.belongsTo(Booking, { foreignKey: 'booking_id', as: 'booking' });</code></pre>
+        <p>Defining both directions enables full bidirectional querying (e.g., looking up a provider's services, or identifying the provider of a specific service).</p>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        How does the database index mapping match field names? Provide an example.
+      </div>
+      <div class="answer">
+        <p>In JS, camelCase is the standard convention, but PostgreSQL tables created by Java Hibernate typically use snake_case naming conventions. To map these fields cleanly without changing the database, we use the <code>field</code> parameter in the Sequelize model configuration:</p>
+        <pre><code class="language-javascript">// Inside User.js definition
+passwordHash: {
+  type: DataTypes.STRING,
+  allowNull: false,
+  field: 'password_hash', // Instructs Sequelize to query password_hash in Postgres
+}</code></pre>
+        <p>This allows us to refer to <code>user.passwordHash</code> in our JS controller files, while Sequelize translates it to <code>password_hash</code> in SQL statements.</p>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 5 -->
+    <h1>5. Core Algorithmic Logic & Pseudo-Codes</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Explain the schedule collision/double-booking protection logic. Show the pseudo-code.
+      </div>
+      <div class="answer">
+        <p>To prevent double bookings, the system verifies that there are no existing <code>CONFIRMED</code> bookings for a service that overlap with the requested reservation time window. A collision occurs if the requested start date is less than or equal to an existing booking's end date, <strong>AND</strong> the requested end date is greater than or equal to the existing booking's start date (with matching overlaps on daily appointment times).</p>
+        
+        <h3>Pseudo-code / Query Logic:</h3>
+        <pre><code class="language-javascript">Function CreateBooking(customerId, serviceId, newStart, newEnd, newStartTime, newEndTime):
+    // 1. Fetch the target service details
+    service = DB.findServiceById(serviceId)
+    If not service: Return Error("Service not found", 404)
+
+    // 2. Query for overlapping confirmed bookings
+    overlaps = DB.findBookings({
+        serviceId: serviceId,
+        status: "CONFIRMED",
+        startDate <= newEnd,
+        endDate >= newStart,
+        startTime <= newEndTime,
+        endTime >= newStartTime
+    })
+
+    // 3. If overlapping records exist, reject the request
+    If overlaps.length > 0:
+        Return Error("Time slot has already been booked.", 400)
+
+    // 4. Otherwise, create a pending booking
+    booking = DB.createBooking({
+        customerId: customerId,
+        serviceId: serviceId,
+        startDate: newStart,
+        endDate: newEnd,
+        startTime: newStartTime,
+        endTime: newEndTime,
+        status: "PENDING",
+        totalPrice: service.price
+    })
+    Return Success(booking, 201)</code></pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        Explain the auto-rejection logic for pending bookings when a booking is confirmed.
+      </div>
+      <div class="answer">
+        <p>When a provider approves a booking, any other pending bookings for the same service that overlap with the confirmed time window are automatically set to <code>REJECTED</code>. This improves the customer experience by immediately releasing overlapping slots and updating statuses without requiring manual provider action.</p>
+
+        <h3>Pseudo-code / Update Logic:</h3>
+        <pre><code class="language-javascript">Function ConfirmBooking(bookingId, providerId):
+    // 1. Fetch booking with its associated service details
+    booking = DB.findBookingById(bookingId, include: Service)
+    If not booking: Return Error("Booking not found", 404)
+
+    // 2. Verify that the provider owns the service being booked
+    If booking.service.providerId != providerId:
+        Return Error("Unauthorized action", 403)
+
+    // 3. Set booking status to CONFIRMED
+    booking.status = "CONFIRMED"
+    Save(booking)
+
+    // 4. Find all other pending bookings for this service that overlap
+    overlappingPending = DB.findBookings({
+        id != bookingId, // Exclude the current booking
+        serviceId: booking.serviceId,
+        status: "PENDING",
+        startDate <= booking.endDate,
+        endDate >= booking.startDate,
+        startTime <= booking.endTime,
+        endTime >= booking.startTime
+    })
+
+    // 5. Bulk update overlapping pending bookings to REJECTED
+    For each pendingBooking in overlappingPending:
+        pendingBooking.status = "REJECTED"
+        Save(pendingBooking)
+
+    Return Success(booking)</code></pre>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- SECTION 6 -->
+    <h1>6. System Optimizations & Security Practices</h1>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        What measures were taken to prevent SQL Injection in the service search query?
+      </div>
+      <div class="answer">
+        <p>In [serviceController.js](file:///c:/Users/anush/Documents/Coordievent%202.0/server/controllers/serviceController.js), keywords are passed into the lookup query. If we concatenated strings directly into the query, a malicious user could execute arbitrary database commands (SQL Injection).</p>
+        <p>We prevented this by using <strong>Sequelize Operators (like <code>Op.iLike</code>)</strong>. Sequelize translates these operators into parameterized SQL queries with bound parameters. The database database engine treats inputs strictly as literal values rather than executable SQL code, neutralizing any injection payload.</p>
+        <pre><code class="language-javascript">// Secure parameterized Sequelize implementation
+whereClause[Op.or] = [
+  { title: { [Op.iLike]: `%${keyword}%` } },
+  { description: { [Op.iLike]: `%${keyword}%` } }
+];</code></pre>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        How does the provider approval lifecycle work, and how is it secured on the API level?
+      </div>
+      <div class="answer">
+        <p>The provider lifecycle prevents unverified accounts from publishing services on the platform:</p>
+        <ol>
+          <li><strong>Registration</strong>: A user signs up with the <code>PROVIDER</code> role. Their account is automatically flagged with <code>providerStatus = 'PENDING'</code>.</li>
+          <li><strong>Admin Review</strong>: Administrators inspect pending provider portfolios in their dashboard and trigger approval endpoints. These routes are protected by admin security checks:
+              <br><code>router.put('/providers/:id/approve', protect, restrictTo('ADMIN'), approveProvider);</code>
+          </li>
+          <li><strong>Service Validation Hook</strong>: When a provider tries to add a service, the system queries the database to verify their status. If it isn't <code>APPROVED</code>, they receive a <code>403 Forbidden</code> error:
+              <pre><code class="language-javascript">const provider = await User.findByPk(req.user.id);
+if (provider.providerStatus !== 'APPROVED') {
+  return res.status(403).json({ 
+    message: `Your account is ${provider.providerStatus}. You cannot post services until approved.` 
+  });
+}</code></pre>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="qa-card">
+      <div class="question">
+        <span class="question-prefix">Q:</span>
+        If the bookings table grows to millions of records, how would you optimize the overlap check queries?
+      </div>
+      <div class="answer">
+        <p>To maintain fast query response times as the dataset grows, we would implement the following optimizations:</p>
+        <ul>
+          <li><strong>Database Indexing</strong>: Create a composite index on the fields used in overlap filters: <code>(service_id, status, start_date, end_date)</code>. This lets the database engine locate overlapping slots directly using B-Tree index traversal instead of scanning the entire table.</li>
+          <li><strong>Archiving / Partitioning</strong>: Partition the bookings table by date ranges (e.g., monthly). Since overlap checks only query current and future dates, archiving past completed or cancelled bookings to cold storage tables keeps active query sizes small.</li>
+        </ul>
+        <div class="tip-box">
+          <div class="tip-title">Interview Tip (Confidence & Pitch)</div>
+          <div class="tip-content">
+            Mentioning composite indexes and table partitioning shows you understand how applications scale in production, demonstrating advanced backend design skills.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
